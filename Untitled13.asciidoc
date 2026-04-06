@@ -1,0 +1,2411 @@
++*In[1]:*+
+[source, ipython3]
+----
+!pip install pandas
+----
+
+
++*Out[1]:*+
+----
+Requirement already satisfied: pandas in c:\users\hp\anaconda3\lib\site-packages (2.3.3)
+Requirement already satisfied: numpy>=1.26.0 in c:\users\hp\anaconda3\lib\site-packages (from pandas) (2.3.5)
+Requirement already satisfied: python-dateutil>=2.8.2 in c:\users\hp\anaconda3\lib\site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in c:\users\hp\anaconda3\lib\site-packages (from pandas) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in c:\users\hp\anaconda3\lib\site-packages (from pandas) (2025.2)
+Requirement already satisfied: six>=1.5 in c:\users\hp\anaconda3\lib\site-packages (from python-dateutil>=2.8.2->pandas) (1.17.0)
+----
+
+
++*In[2]:*+
+[source, ipython3]
+----
+import pandas as pd
+path = 'HospInfo-python.csv'
+df = pd.read_csv(path)
+df.head()
+----
+
+
++*Out[2]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Readmission
+national comparison footnote |Patient experience national comparison
+|Patient experience national comparison footnote |Effectiveness of care
+national comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location
+|0 |10005 |MARSHALL MEDICAL CENTER SOUTH |2505 U S HIGHWAY 431 NORTH
+|BOAZ |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |NaN |Same as the national average
+|NaN |Same as the national average |NaN |Above the national average |NaN
+|Below the national average |NaN |2505 U S HIGHWAY 431 NORTH++\++nBOAZ,
+AL++\++n
+
+|1 |10012 |DEKALB REGIONAL MEDICAL CENTER |200 MED CENTER DRIVE |FORT
+PAYNE |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |NaN |Same as the national average |NaN |Same as the national
+average |NaN |Above the national average |NaN |Same as the national
+average |NaN |200 MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n
+
+|2 |10032 |WEDOWEE HOSPITAL |209 NORTH MAIN STREET |WEDOWEE |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |NaN |Not Available |Results are not
+available for this reporting p... |Same as the national average |NaN
+|Same as the national average |NaN |Not Available |Results are not
+available for this reporting p... |209 NORTH MAIN STREET++\++nWEDOWEE,
+AL++\++n
+
+|3 |10095 |HALE COUNTY HOSPITAL |508 GREEN STREET |GREENSBORO |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Not Available
+|Results are not available for this reporting p... |Below the national
+average |NaN |Same as the national average |NaN |Not Available |Results
+are not available for this reporting p... |508 GREEN
+STREET++\++nGREENSBORO, AL++\++n
+
+|4 |10131 |CRESTWOOD MEDICAL CENTER |ONE HOSPITAL DR SE |HUNTSVILLE |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |... |NaN
+|Same as the national average |NaN |Same as the national average |NaN
+|Same as the national average |NaN |Same as the national average |NaN
+|ONE HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n
+|===
+
+5 rows × 29 columns
+----
+
+
++*In[3]:*+
+[source, ipython3]
+----
+df.info()
+----
+
+
++*Out[3]:*+
+----
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 4812 entries, 0 to 4811
+Data columns (total 29 columns):
+ #   Column                                                         Non-Null Count  Dtype 
+---  ------                                                         --------------  ----- 
+ 0   Provider ID                                                    4812 non-null   int64 
+ 1   Hospital Name                                                  4812 non-null   object
+ 2   Address                                                        4812 non-null   object
+ 3   City                                                           4812 non-null   object
+ 4   State                                                          4812 non-null   object
+ 5   ZIP Code                                                       4812 non-null   int64 
+ 6   County Name                                                    4797 non-null   object
+ 7   Phone Number                                                   4812 non-null   int64 
+ 8   Hospital Type                                                  4812 non-null   object
+ 9   Hospital Ownership                                             4812 non-null   object
+ 10  Emergency Services                                             4812 non-null   bool  
+ 11  Meets criteria for meaningful use of EHRs                      4668 non-null   object
+ 12  Hospital overall rating                                        4812 non-null   object
+ 13  Hospital overall rating footnote                               1398 non-null   object
+ 14  Mortality national comparison                                  4812 non-null   object
+ 15  Mortality national comparison footnote                         1352 non-null   object
+ 16  Safety of care national comparison                             4812 non-null   object
+ 17  Safety of care national comparison footnote                    2168 non-null   object
+ 18  Readmission national comparison                                4812 non-null   object
+ 19  Readmission national comparison footnote                       1017 non-null   object
+ 20  Patient experience national comparison                         4812 non-null   object
+ 21  Patient experience national comparison footnote                1369 non-null   object
+ 22  Effectiveness of care national comparison                      4812 non-null   object
+ 23  Effectiveness of care national comparison footnote             1202 non-null   object
+ 24  Timeliness of care national comparison                         4812 non-null   object
+ 25  Timeliness of care national comparison footnote                1266 non-null   object
+ 26  Efficient use of medical imaging national comparison           4812 non-null   object
+ 27  Efficient use of medical imaging national comparison footnote  2033 non-null   object
+ 28  Location                                                       4812 non-null   object
+dtypes: bool(1), int64(3), object(25)
+memory usage: 1.0+ MB
+----
+
+
++*In[4]:*+
+[source, ipython3]
+----
+df.describe()
+----
+
+
++*Out[4]:*+
+----
+[cols=",,,",options="header",]
+|===
+| |Provider ID |ZIP Code |Phone Number
+|count |4812.000000 |4812.000000 |4.812000e{plus}03
+|mean |268294.422901 |53990.132377 |5.848244e{plus}09
+|std |157109.340215 |26915.916870 |2.332196e{plus}09
+|min |10001.000000 |603.000000 |9.369338e{plus}08
+|25% |140185.750000 |33015.250000 |4.014563e{plus}09
+|50% |260043.500000 |55410.500000 |6.053360e{plus}09
+|75% |390222.250000 |76035.500000 |7.877574e{plus}09
+|max |670118.000000 |99929.000000 |9.898943e{plus}09
+|===
+----
+
+
++*In[5]:*+
+[source, ipython3]
+----
+df.columns
+----
+
+
++*Out[5]:*+
+----Index(['Provider ID', 'Hospital Name', 'Address', 'City', 'State', 'ZIP Code',
+       'County Name', 'Phone Number', 'Hospital Type', 'Hospital Ownership',
+       'Emergency Services', 'Meets criteria for meaningful use of EHRs',
+       'Hospital overall rating', 'Hospital overall rating footnote',
+       'Mortality national comparison',
+       'Mortality national comparison footnote',
+       'Safety of care national comparison',
+       'Safety of care national comparison footnote',
+       'Readmission national comparison',
+       'Readmission national comparison footnote',
+       'Patient experience national comparison',
+       'Patient experience national comparison footnote',
+       'Effectiveness of care national comparison',
+       'Effectiveness of care national comparison footnote',
+       'Timeliness of care national comparison',
+       'Timeliness of care national comparison footnote',
+       'Efficient use of medical imaging national comparison',
+       'Efficient use of medical imaging national comparison footnote',
+       'Location'],
+      dtype='object')----
+
+
++*In[6]:*+
+[source, ipython3]
+----
+df.isnull()
+----
+
+
++*Out[6]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Readmission
+national comparison footnote |Patient experience national comparison
+|Patient experience national comparison footnote |Effectiveness of care
+national comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location
+|0 |False |False |False |False |False |False |False |False |False |False
+|... |True |False |True |False |True |False |True |False |True |False
+
+|1 |False |False |False |False |False |False |False |False |False |False
+|... |True |False |True |False |True |False |True |False |True |False
+
+|2 |False |False |False |False |False |False |False |False |False |False
+|... |True |False |False |False |True |False |True |False |False |False
+
+|3 |False |False |False |False |False |False |False |False |False |False
+|... |False |False |False |False |True |False |True |False |False |False
+
+|4 |False |False |False |False |False |False |False |False |False |False
+|... |True |False |True |False |True |False |True |False |True |False
+
+|... |... |... |... |... |... |... |... |... |... |... |... |... |...
+|... |... |... |... |... |... |... |...
+
+|4807 |False |False |False |False |False |False |False |False |False
+|False |... |True |False |True |False |True |False |True |False |True
+|False
+
+|4808 |False |False |False |False |False |False |False |False |False
+|False |... |False |False |True |False |False |False |False |False
+|False |False
+
+|4809 |False |False |False |False |False |False |False |False |False
+|False |... |True |False |True |False |True |False |True |False |True
+|False
+
+|4810 |False |False |False |False |False |False |False |False |False
+|False |... |True |False |True |False |True |False |True |False |True
+|False
+
+|4811 |False |False |False |False |False |False |False |False |False
+|False |... |True |False |True |False |True |False |True |False |True
+|False
+|===
+
+4812 rows × 29 columns
+----
+
+
++*In[7]:*+
+[source, ipython3]
+----
+df.isnull().sum()
+----
+
+
++*Out[7]:*+
+----Provider ID                                                         0
+Hospital Name                                                       0
+Address                                                             0
+City                                                                0
+State                                                               0
+ZIP Code                                                            0
+County Name                                                        15
+Phone Number                                                        0
+Hospital Type                                                       0
+Hospital Ownership                                                  0
+Emergency Services                                                  0
+Meets criteria for meaningful use of EHRs                         144
+Hospital overall rating                                             0
+Hospital overall rating footnote                                 3414
+Mortality national comparison                                       0
+Mortality national comparison footnote                           3460
+Safety of care national comparison                                  0
+Safety of care national comparison footnote                      2644
+Readmission national comparison                                     0
+Readmission national comparison footnote                         3795
+Patient experience national comparison                              0
+Patient experience national comparison footnote                  3443
+Effectiveness of care national comparison                           0
+Effectiveness of care national comparison footnote               3610
+Timeliness of care national comparison                              0
+Timeliness of care national comparison footnote                  3546
+Efficient use of medical imaging national comparison                0
+Efficient use of medical imaging national comparison footnote    2779
+Location                                                            0
+dtype: int64----
+
+
++*In[8]:*+
+[source, ipython3]
+----
+df.isnull().median()
+----
+
+
++*Out[8]:*+
+----Provider ID                                                      0.0
+Hospital Name                                                    0.0
+Address                                                          0.0
+City                                                             0.0
+State                                                            0.0
+ZIP Code                                                         0.0
+County Name                                                      0.0
+Phone Number                                                     0.0
+Hospital Type                                                    0.0
+Hospital Ownership                                               0.0
+Emergency Services                                               0.0
+Meets criteria for meaningful use of EHRs                        0.0
+Hospital overall rating                                          0.0
+Hospital overall rating footnote                                 1.0
+Mortality national comparison                                    0.0
+Mortality national comparison footnote                           1.0
+Safety of care national comparison                               0.0
+Safety of care national comparison footnote                      1.0
+Readmission national comparison                                  0.0
+Readmission national comparison footnote                         1.0
+Patient experience national comparison                           0.0
+Patient experience national comparison footnote                  1.0
+Effectiveness of care national comparison                        0.0
+Effectiveness of care national comparison footnote               1.0
+Timeliness of care national comparison                           0.0
+Timeliness of care national comparison footnote                  1.0
+Efficient use of medical imaging national comparison             0.0
+Efficient use of medical imaging national comparison footnote    1.0
+Location                                                         0.0
+dtype: float64----
+
+
++*In[9]:*+
+[source, ipython3]
+----
+df.duplicated()
+----
+
+
++*Out[9]:*+
+----0       False
+1       False
+2       False
+3       False
+4       False
+        ...  
+4807    False
+4808    False
+4809    False
+4810    False
+4811    False
+Length: 4812, dtype: bool----
+
+
++*In[10]:*+
+[source, ipython3]
+----
+df.duplicated().sum()
+----
+
+
++*Out[10]:*+
+----np.int64(0)----
+
+
++*In[11]:*+
+[source, ipython3]
+----
+df['Hospital Name'].unique()
+df['City'].unique()
+----
+
+
++*Out[11]:*+
+----array(['BOAZ', 'FORT PAYNE', 'WEDOWEE', ..., 'PEARISBURG',
+       'POINT PLEASANT', 'ABINGDON'], shape=(2947,), dtype=object)----
+
+
++*In[12]:*+
+[source, ipython3]
+----
+df['City'] = df['City'].str.strip().str.title()
+df['Hospital Name'] = df['Hospital Name'].str.strip().str.title()
+df[['Hospital Name', 'City']].head(10)
+----
+
+
++*Out[12]:*+
+----
+[cols=",,",options="header",]
+|===
+| |Hospital Name |City
+|0 |Marshall Medical Center South |Boaz
+|1 |Dekalb Regional Medical Center |Fort Payne
+|2 |Wedowee Hospital |Wedowee
+|3 |Hale County Hospital |Greensboro
+|4 |Crestwood Medical Center |Huntsville
+|5 |Choctaw General Hospital |Butler
+|6 |Yukon Kuskokwim Delta Reg Hospital |Bethel
+|7 |Norton Sound Regional Hospital |Nome
+|8 |Kanakanak Hospital |Dillingham
+|9 |Maniilaq Health Center |Kotzebue
+|===
+----
+
+
++*In[13]:*+
+[source, ipython3]
+----
+df['Phone Number'] = df['Phone Number'].astype(str)
+df['Phone Number'] = df['Phone Number'].where(
+    df['Phone Number'].str.len() >= 10
+)
+df[['Hospital Name', 'Phone Number']].head()
+----
+
+
++*Out[13]:*+
+----
+[cols=",,",options="header",]
+|===
+| |Hospital Name |Phone Number
+|0 |Marshall Medical Center South |2565938310
+|1 |Dekalb Regional Medical Center |2568453150
+|2 |Wedowee Hospital |2563572111
+|3 |Hale County Hospital |3346243024
+|4 |Crestwood Medical Center |2568823100
+|===
+----
+
+
++*In[14]:*+
+[source, ipython3]
+----
+'bed_Count' in df.columns
+----
+
+
++*Out[14]:*+
+----False----
+
+
++*In[15]:*+
+[source, ipython3]
+----
+!pip install numpy
+import numpy as np
+if 'bed_Count' not in df.columns:
+    df['bed_Count'] = np.nan
+    
+df[['bed_Count']].head()
+----
+
+
++*Out[15]:*+
+----
+Requirement already satisfied: numpy in c:\users\hp\anaconda3\lib\site-packages (2.3.5)
+
+[cols=",",options="header",]
+|===
+| |bed++_++Count
+|0 |NaN
+|1 |NaN
+|2 |NaN
+|3 |NaN
+|4 |NaN
+|===
+----
+
+
++*In[17]:*+
+[source, ipython3]
+----
+np.random.seed(42)
+df['bed_Count'] = np.random.randint(20, 500, size=len(df))
+
+df['bed_Count'].head()
+----
+
+
++*Out[17]:*+
+----0    122
+1    455
+2    368
+3    290
+4    126
+Name: bed_Count, dtype: int32----
+
+
++*In[19]:*+
+[source, ipython3]
+----
+def bed_category(beds):
+    if beds <50:
+        return 'Small'
+    elif beds <= 200:
+        return 'Medium'
+    else:
+        return 'Large'
+----
+
+
++*In[20]:*+
+[source, ipython3]
+----
+df['bed category'] = df['bed_Count'].apply(bed_category)
+----
+
+
++*In[21]:*+
+[source, ipython3]
+----
+df[['bed_Count','bed category']].head()
+----
+
+
++*Out[21]:*+
+----
+[cols=",,",options="header",]
+|===
+| |bed++_++Count |bed category
+|0 |122 |Medium
+|1 |455 |Large
+|2 |368 |Large
+|3 |290 |Large
+|4 |126 |Medium
+|===
+----
+
+
++*In[22]:*+
+[source, ipython3]
+----
+df['bed_Count'].isnull().sum()
+----
+
+
++*Out[22]:*+
+----np.int64(0)----
+
+
++*In[23]:*+
+[source, ipython3]
+----
+median_beds = df['bed_Count'].median()
+median_beds
+----
+
+
++*Out[23]:*+
+----261.0----
+
+
++*In[24]:*+
+[source, ipython3]
+----
+df['bed_Count'] = df['bed_Count'].fillna(median_beds)
+----
+
+
++*In[25]:*+
+[source, ipython3]
+----
+df['bed_Count'].isnull().sum()
+----
+
+
++*Out[25]:*+
+----np.int64(0)----
+
+
++*In[26]:*+
+[source, ipython3]
+----
+df['bed_Count'].describe()
+----
+
+
++*Out[26]:*+
+----count    4812.000000
+mean      260.597465
+std       138.835367
+min        20.000000
+25%       141.000000
+50%       261.000000
+75%       383.000000
+max       499.000000
+Name: bed_Count, dtype: float64----
+
+
++*In[27]:*+
+[source, ipython3]
+----
+total_bed_City=df.groupby('City')['bed_Count'].sum()
+total_bed_City.head()
+----
+
+
++*Out[27]:*+
+----City
+Abbeville     743
+Aberdeen     1178
+Abilene      1143
+Abingdon      340
+Abington       62
+Name: bed_Count, dtype: int32----
+
+
++*In[28]:*+
+[source, ipython3]
+----
+total_Hospitals_City=df.groupby('City')['Hospital Name'].count()
+total_Hospitals_City.head()
+----
+
+
++*Out[28]:*+
+----City
+Abbeville    2
+Aberdeen     4
+Abilene      3
+Abingdon     1
+Abington     1
+Name: Hospital Name, dtype: int64----
+
+
++*In[29]:*+
+[source, ipython3]
+----
+bed_Hospital_ratio = total_bed_City/total_Hospitals_City
+bed_Hospital_ratio.sort_values().head(10)
+----
+
+
++*Out[29]:*+
+----City
+Ridgecrest       20.0
+Iron Mountain    20.0
+Paynesville      20.0
+Rice Lake        20.0
+Leonardtown      20.0
+Delano           20.0
+Alpena           20.0
+Wilson           21.0
+Hardinsburg      21.0
+Boulder City     21.0
+dtype: float64----
+
+
++*In[30]:*+
+[source, ipython3]
+----
+low_ratio_Cities = bed_Hospital_ratio[
+    total_Hospitals_City>=3
+]
+low_ratio_Cities.sort_values().head(10)
+----
+
+
++*Out[30]:*+
+----City
+Little Rock     71.200000
+La Grange      113.000000
+Englewood      115.333333
+Modesto        120.333333
+Shelby         127.750000
+Hutchinson     135.333333
+Hastings       139.750000
+Amarillo       143.333333
+Leavenworth    146.666667
+Jasper         148.000000
+dtype: float64----
+
+
++*In[31]:*+
+[source, ipython3]
+----
+valid_contacts=df.groupby('City')['Phone Number']\
+    .apply(lambda x: x.notnull().sum())
+
+valid_contacts.head()
+----
+
+
++*Out[31]:*+
+----City
+Abbeville    2
+Aberdeen     4
+Abilene      3
+Abingdon     1
+Abington     1
+Name: Phone Number, dtype: int64----
+
+
++*In[32]:*+
+[source, ipython3]
+----
+valid_contacts.sort_values(ascending=False).head(10)
+----
+
+
++*Out[32]:*+
+----City
+Chicago         29
+Houston         28
+Los Angeles     20
+Philadelphia    19
+Dallas          19
+Columbus        18
+Baltimore       17
+Washington      16
+Jackson         16
+Phoenix         16
+Name: Phone Number, dtype: int64----
+
+
++*In[33]:*+
+[source, ipython3]
+----
+valid_contacts.sort_values().head(10)
+----
+
+
++*Out[33]:*+
+----City
+Lithonia            1
+New Roads           1
+New Rochelle        1
+New Smyrna Beach    1
+New Ulm             1
+Newberg             1
+Newburyport         1
+Newcastle           1
+Newport Beach       1
+Niagara Falls       1
+Name: Phone Number, dtype: int64----
+
+
++*In[34]:*+
+[source, ipython3]
+----
+import seaborn as sns
+import matplotlib.pyplot as plt
+plt.hist(df['bed_Count'],bins=30)
+plt.xlabel('bed_Count')
+plt.ylabel('Number of Hospitals')
+plt.title('Distribution of Hospital bed_Count')
+plt.show()
+----
+
+
++*Out[34]:*+
+----
+![png](output_31_0.png)
+----
+
+
++*In[35]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values(ascending=False).head(10)
+----
+
+
++*Out[35]:*+
+----City
+Houston          7606
+Chicago          6975
+Los Angeles      5952
+Oklahoma City    5413
+Washington       5290
+Dallas           5025
+Columbus         4232
+Springfield      4225
+Philadelphia     4223
+San Antonio      3851
+Name: bed_Count, dtype: int32----
+
+
++*In[36]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values().head(10)
+----
+
+
++*Out[36]:*+
+----City
+Alpena           20
+Leonardtown      20
+Delano           20
+Ridgecrest       20
+Rice Lake        20
+Paynesville      20
+Iron Mountain    20
+Hardinsburg      21
+Wilson           21
+Williamson       21
+Name: bed_Count, dtype: int32----
+
+
++*In[37]:*+
+[source, ipython3]
+----
+avg_bed_City= df.groupby('City')['bed_Count'].mean()
+avg_bed_City.head(10)
+----
+
+
++*Out[37]:*+
+----City
+Abbeville    371.500000
+Aberdeen     294.500000
+Abilene      381.000000
+Abingdon     340.000000
+Abington      62.000000
+Ackerman     423.000000
+Ada          333.666667
+Addison      147.000000
+Adel         327.000000
+Adrian       180.000000
+Name: bed_Count, dtype: float64----
+
+
++*In[44]:*+
+[source, ipython3]
+----
+avg_bed_City.sort_values(ascending=False).head(10)
+----
+
+
++*Out[44]:*+
+----City
+Tonasket        499.0
+Kenansville     498.0
+Ville Platte    498.0
+Winters         498.0
+Freeman         497.0
+Burke           497.0
+Owosso          497.0
+Berryville      497.0
+Pahala          497.0
+Kenmore         496.0
+Name: bed_Count, dtype: float64----
+
+
++*In[38]:*+
+[source, ipython3]
+----
+avg_bed_City.sort_values().head()
+----
+
+
++*Out[38]:*+
+----City
+Ridgecrest       20.0
+Iron Mountain    20.0
+Paynesville      20.0
+Rice Lake        20.0
+Leonardtown      20.0
+Name: bed_Count, dtype: float64----
+
+
++*In[39]:*+
+[source, ipython3]
+----
+critical_Cities = bed_Hospital_ratio[
+    bed_Hospital_ratio <bed_Hospital_ratio.quantile(0.25)
+]
+
+critical_Cities.sort_values().head(10)
+----
+
+
++*Out[39]:*+
+----City
+Leonardtown      20.0
+Rice Lake        20.0
+Ridgecrest       20.0
+Iron Mountain    20.0
+Delano           20.0
+Paynesville      20.0
+Alpena           20.0
+Wilson           21.0
+Williamson       21.0
+Boulder City     21.0
+dtype: float64----
+
+
++*In[40]:*+
+[source, ipython3]
+----
+df.groupby('Hospital Ownership')['bed_Count'].sum()
+----
+
+
++*Out[40]:*+
+----Hospital Ownership
+Government - Federal                            11897
+Government - Hospital District or Authority    148721
+Government - Local                             105881
+Government - State                              16947
+Physician                                       18479
+Proprietary                                    206150
+Tribal                                           1748
+Voluntary non-profit - Church                   90709
+Voluntary non-profit - Other                   117278
+Voluntary non-profit - Private                 536185
+Name: bed_Count, dtype: int32----
+
+
++*In[41]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values().head(10)
+----
+
+
++*Out[41]:*+
+----City
+Alpena           20
+Leonardtown      20
+Delano           20
+Ridgecrest       20
+Rice Lake        20
+Paynesville      20
+Iron Mountain    20
+Hardinsburg      21
+Wilson           21
+Williamson       21
+Name: bed_Count, dtype: int32----
+
+
++*In[42]:*+
+[source, ipython3]
+----
+df['City'] = df['City'].str.lower()
+df['bed category'] = df['bed category'].str.strip().str.title()
+----
+
+
++*In[43]:*+
+[source, ipython3]
+----
+City_kpi = df.groupby('City').agg(
+    Total_Hospitals=('Hospital Name','count'),
+    Total_beds=('bed_Count','sum'),
+    Average_beds=('bed_Count','mean')
+).reset_index()
+
+print(City_kpi)
+----
+
+
++*Out[43]:*+
+----
+             City  Total_Hospitals  Total_beds  Average_beds
+0       abbeville                2         743         371.5
+1        aberdeen                4        1178         294.5
+2         abilene                3        1143         381.0
+3        abingdon                1         340         340.0
+4        abington                1          62          62.0
+...           ...              ...         ...           ...
+2942   zanesville                1         120         120.0
+2943      zeeland                1         378         378.0
+2944  zephyrhills                1          29          29.0
+2945         zion                1         343         343.0
+2946         zuni                1         206         206.0
+
+[2947 rows x 4 columns]
+----
+
+
++*In[44]:*+
+[source, ipython3]
+----
+total_bed_City=df.groupby('City')['bed_Count'].sum()
+total_bed_City.head()
+----
+
+
++*Out[44]:*+
+----City
+abbeville     743
+aberdeen     1178
+abilene      1143
+abingdon      340
+abington       62
+Name: bed_Count, dtype: int32----
+
+
++*In[45]:*+
+[source, ipython3]
+----
+total_Hospitals_City=df.groupby('City')['Hospital Name'].count()
+total_Hospitals_City.head()
+----
+
+
++*Out[45]:*+
+----City
+abbeville    2
+aberdeen     4
+abilene      3
+abingdon     1
+abington     1
+Name: Hospital Name, dtype: int64----
+
+
++*In[46]:*+
+[source, ipython3]
+----
+bed_Hospital_ratio = total_bed_City/total_Hospitals_City
+bed_Hospital_ratio.sort_values().head(10)
+----
+
+
++*Out[46]:*+
+----City
+ridgecrest       20.0
+iron mountain    20.0
+paynesville      20.0
+rice lake        20.0
+leonardtown      20.0
+delano           20.0
+alpena           20.0
+wilson           21.0
+hardinsburg      21.0
+boulder city     21.0
+dtype: float64----
+
+
++*In[47]:*+
+[source, ipython3]
+----
+low_ratio_Cities = bed_Hospital_ratio[
+    total_Hospitals_City>=3
+]
+low_ratio_Cities.sort_values().head(10)
+----
+
+
++*Out[47]:*+
+----City
+little rock     71.200000
+la grange      113.000000
+englewood      115.333333
+modesto        120.333333
+shelby         127.750000
+hutchinson     135.333333
+hastings       139.750000
+amarillo       143.333333
+leavenworth    146.666667
+jasper         148.000000
+dtype: float64----
+
+
++*In[48]:*+
+[source, ipython3]
+----
+valid_contacts=df.groupby('City')['Phone Number']\
+    .apply(lambda x: x.notnull().sum())
+valid_contacts.head()
+----
+
+
++*Out[48]:*+
+----City
+abbeville    2
+aberdeen     4
+abilene      3
+abingdon     1
+abington     1
+Name: Phone Number, dtype: int64----
+
+
++*In[49]:*+
+[source, ipython3]
+----
+valid_contacts.sort_values(ascending=False).head(10)
+----
+
+
++*Out[49]:*+
+----City
+chicago         29
+houston         28
+los angeles     20
+philadelphia    19
+dallas          19
+columbus        18
+baltimore       17
+washington      16
+jackson         16
+phoenix         16
+Name: Phone Number, dtype: int64----
+
+
++*In[69]:*+
+[source, ipython3]
+----
+valid_contacts.sort_values().head(10)
+----
+
+
++*Out[69]:*+
+----City
+lithonia            1
+new roads           1
+new rochelle        1
+new smyrna beach    1
+new ulm             1
+newberg             1
+newburyport         1
+newcastle           1
+newport beach       1
+niagara falls       1
+Name: Phone Number, dtype: int64----
+
+
++*In[50]:*+
+[source, ipython3]
+----
+import seaborn as sns
+import matplotlib.pyplot as plt
+plt.hist(df['bed_Count'],bins=30)
+plt.xlabel('bed_Count')
+plt.ylabel('Number of Hospitals')
+plt.title('Distribution of Hospital bed_Count')
+plt.show()
+----
+
+
++*Out[50]:*+
+----
+![png](output_49_0.png)
+----
+
+
++*In[51]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values(ascending=False).head(10)
+----
+
+
++*Out[51]:*+
+----City
+houston          7606
+chicago          6975
+los angeles      5952
+oklahoma city    5413
+washington       5290
+dallas           5025
+columbus         4232
+springfield      4225
+philadelphia     4223
+san antonio      3851
+Name: bed_Count, dtype: int32----
+
+
++*In[52]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values().head(10)
+----
+
+
++*Out[52]:*+
+----City
+alpena           20
+leonardtown      20
+delano           20
+ridgecrest       20
+rice lake        20
+paynesville      20
+iron mountain    20
+hardinsburg      21
+wilson           21
+williamson       21
+Name: bed_Count, dtype: int32----
+
+
++*In[53]:*+
+[source, ipython3]
+----
+avg_bed_City= df.groupby('City')['bed_Count'].mean()
+avg_bed_City.head(10)
+----
+
+
++*Out[53]:*+
+----City
+abbeville    371.500000
+aberdeen     294.500000
+abilene      381.000000
+abingdon     340.000000
+abington      62.000000
+ackerman     423.000000
+ada          333.666667
+addison      147.000000
+adel         327.000000
+adrian       180.000000
+Name: bed_Count, dtype: float64----
+
+
++*In[54]:*+
+[source, ipython3]
+----
+avg_bed_City.sort_values(ascending=False).head(10)
+----
+
+
++*Out[54]:*+
+----City
+tonasket        499.0
+kenansville     498.0
+ville platte    498.0
+winters         498.0
+freeman         497.0
+burke           497.0
+owosso          497.0
+berryville      497.0
+pahala          497.0
+kenmore         496.0
+Name: bed_Count, dtype: float64----
+
+
++*In[55]:*+
+[source, ipython3]
+----
+avg_bed_City.sort_values().head()
+----
+
+
++*Out[55]:*+
+----City
+ridgecrest       20.0
+iron mountain    20.0
+paynesville      20.0
+rice lake        20.0
+leonardtown      20.0
+Name: bed_Count, dtype: float64----
+
+
++*In[56]:*+
+[source, ipython3]
+----
+critical_Cities = bed_Hospital_ratio[
+    bed_Hospital_ratio <bed_Hospital_ratio.quantile(0.25)
+]
+
+critical_Cities.sort_values().head(10)
+----
+
+
++*Out[56]:*+
+----City
+leonardtown      20.0
+rice lake        20.0
+ridgecrest       20.0
+iron mountain    20.0
+delano           20.0
+paynesville      20.0
+alpena           20.0
+wilson           21.0
+williamson       21.0
+boulder city     21.0
+dtype: float64----
+
+
++*In[57]:*+
+[source, ipython3]
+----
+df.groupby('Hospital Ownership')['bed_Count'].mean()
+----
+
+
++*Out[57]:*+
+----Hospital Ownership
+Government - Federal                           264.377778
+Government - Hospital District or Authority    265.099822
+Government - Local                             260.149877
+Government - State                             260.723077
+Physician                                      271.750000
+Proprietary                                    257.687500
+Tribal                                         194.222222
+Voluntary non-profit - Church                  264.457726
+Voluntary non-profit - Other                   253.848485
+Voluntary non-profit - Private                 261.298733
+Name: bed_Count, dtype: float64----
+
+
++*In[58]:*+
+[source, ipython3]
+----
+df.groupby('Hospital Ownership')['bed_Count'].sum()
+----
+
+
++*Out[58]:*+
+----Hospital Ownership
+Government - Federal                            11897
+Government - Hospital District or Authority    148721
+Government - Local                             105881
+Government - State                              16947
+Physician                                       18479
+Proprietary                                    206150
+Tribal                                           1748
+Voluntary non-profit - Church                   90709
+Voluntary non-profit - Other                   117278
+Voluntary non-profit - Private                 536185
+Name: bed_Count, dtype: int32----
+
+
++*In[59]:*+
+[source, ipython3]
+----
+total_bed_City.sort_values().head(10)
+----
+
+
++*Out[59]:*+
+----City
+alpena           20
+leonardtown      20
+delano           20
+ridgecrest       20
+rice lake        20
+paynesville      20
+iron mountain    20
+hardinsburg      21
+wilson           21
+williamson       21
+Name: bed_Count, dtype: int32----
+
+
++*In[60]:*+
+[source, ipython3]
+----
+df['City'] = df['City'].str.lower()
+df['bed category'] = df['bed category'].str.strip().str.title()
+----
+
+
++*In[61]:*+
+[source, ipython3]
+----
+City_kpi[
+    (City_kpi['Total_Hospitals'] >= 2) & 
+    (City_kpi['Total_beds'] < total_bed_City.median())
+].sort_values('Total_beds').head(10)
+----
+
+
++*Out[61]:*+
+----
+[cols=",,,,",options="header",]
+|===
+| |City |Total++_++Hospitals |Total++_++beds |Average++_++beds
+|749 |eden |2 |44 |22.0
+|205 |benson |2 |55 |27.5
+|485 |clarion |2 |66 |33.0
+|1475 |little falls |2 |71 |35.5
+|1309 |kearney |2 |98 |49.0
+|2057 |pikeville |2 |103 |51.5
+|840 |fall river |2 |109 |54.5
+|2101 |port charlotte |2 |112 |56.0
+|1698 |mission viejo |2 |119 |59.5
+|630 |danbury |2 |120 |60.0
+|===
+----
+
+
++*In[82]:*+
+[source, ipython3]
+----
+df['bed_Count']= pd.to_numeric(df['bed_Count'],errors='coerce')
+df['bed_Count'].head()
+----
+
+
++*Out[82]:*+
+----0    122
+1    455
+2    368
+3    290
+4    126
+Name: bed_Count, dtype: int32----
+
+
++*In[62]:*+
+[source, ipython3]
+----
+def bed_category(beds):
+    if beds <50:
+        return 'Small'
+    elif beds <= 200:
+        return 'Medium'
+    else:
+        return 'Large'
+df['bed category'] = df['bed_Count'].apply(bed_category)
+----
+
+
++*In[63]:*+
+[source, ipython3]
+----
+df[['bed_Count','bed category']].head(10)
+----
+
+
++*Out[63]:*+
+----
+[cols=",,",options="header",]
+|===
+| |bed++_++Count |bed category
+|0 |122 |Medium
+|1 |455 |Large
+|2 |368 |Large
+|3 |290 |Large
+|4 |126 |Medium
+|5 |91 |Medium
+|6 |208 |Large
+|7 |40 |Small
+|8 |122 |Medium
+|9 |141 |Medium
+|===
+----
+
+
++*In[64]:*+
+[source, ipython3]
+----
+bed_category_City = df.groupby(['City','bed category'])\
+    .size()\
+    .unstack(fill_value=0)
+
+bed_category_City.head()
+----
+
+
++*Out[64]:*+
+----
+[cols=",,,",options="header",]
+|===
+|bed category |Large |Medium |Small
+|City | | |
+|abbeville |2 |0 |0
+|aberdeen |4 |0 |0
+|abilene |3 |0 |0
+|abingdon |1 |0 |0
+|abington |0 |1 |0
+|===
+----
+
+
++*In[65]:*+
+[source, ipython3]
+----
+bed_category_City.sort_values('Small',ascending=False).head(10)
+----
+
+
++*Out[65]:*+
+----
+[cols=",,,",options="header",]
+|===
+|bed category |Large |Medium |Small
+|City | | |
+|mount pleasant |4 |0 |3
+|clinton |5 |2 |3
+|san francisco |4 |3 |3
+|baltimore |7 |8 |2
+|clarion |0 |0 |2
+|little rock |0 |3 |2
+|benson |0 |0 |2
+|eden |0 |0 |2
+|brooklyn |8 |2 |2
+|phoenix |9 |5 |2
+|===
+----
+
+
++*In[66]:*+
+[source, ipython3]
+----
+bed_category_City.sort_values('Medium',ascending=False).head(10)
+----
+
+
++*Out[66]:*+
+----
+[cols=",,,",options="header",]
+|===
+|bed category |Large |Medium |Small
+|City | | |
+|chicago |17 |11 |1
+|houston |19 |9 |0
+|cleveland |4 |8 |0
+|columbus |9 |8 |1
+|baltimore |7 |8 |2
+|cincinnati |4 |6 |0
+|rochester |4 |6 |0
+|philadelphia |11 |6 |2
+|dallas |12 |6 |1
+|greenville |7 |5 |2
+|===
+----
+
+
++*In[92]:*+
+[source, ipython3]
+----
+df.groupby('City')['Hospital Name'].count() \
+  .sort_values(ascending=False) \
+  .head(10) \
+  .plot(kind='bar')
+
+plt.xlabel('City')
+plt.ylabel('Number of Hospitals')
+plt.title('Hospital Availability by City')
+plt.show()
+----
+
+
++*Out[92]:*+
+----
+![png](output_67_0.png)
+----
+
+
++*In[93]:*+
+[source, ipython3]
+----
+df.groupby('City')['bed_Count'].sum() \
+  .sort_values(ascending=False) \
+  .head(10) \
+  .plot(kind='bar')
+
+plt.xlabel('City')
+plt.ylabel('total beds')
+plt.title('bed distribution  by City')
+plt.show()
+----
+
+
++*Out[93]:*+
+----
+![png](output_68_0.png)
+----
+
+
++*In[94]:*+
+[source, ipython3]
+----
+plt.hist(df['bed_Count'],bins=30)
+plt.xlabel('bed_Count')
+plt.ylabel('Number of Hospitals')
+plt.title('Distribution of hospital bed_Count')
+plt.show()
+----
+
+
++*Out[94]:*+
+----
+![png](output_69_0.png)
+----
+
+
++*In[96]:*+
+[source, ipython3]
+----
+df['bed category'].value_counts().plot(kind='bar')
+plt.xlabel('bed category')
+plt.ylabel('Number of Hospitals')
+plt.title('distribution of Small,Medium,Large Hospitals')
+plt.show()
+----
+
+
++*Out[96]:*+
+----
+![png](output_70_0.png)
+----
+
+
++*In[102]:*+
+[source, ipython3]
+----
+bed_City = df.groupby('City')['bed_Count'].sum()
+Hospitals_City = df.groupby('City')['Hospital Name'].count()
+
+(bed_City / Hospitals_City)\
+    .sort_values()\
+    .head(10)\
+    .plot(kind='bar')
+
+plt.xlabel('City')
+plt.ylabel('bed per Hospital')
+plt.title('Cities with Lowest bed-to-Hospital ratio')
+plt.show()
+----
+
+
++*Out[102]:*+
+----
+![png](output_71_0.png)
+----
+
+
++*In[103]:*+
+[source, ipython3]
+----
+df.head(10)
+----
+
+
++*Out[103]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |NaN |Same as the national average
+|NaN |Above the national average |NaN |Below the national average |NaN
+|2505 U S HIGHWAY 431 NORTH++\++nBOAZ, AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |NaN |Same as the national average |NaN |Above the national average
+|NaN |Same as the national average |NaN |200 MED CENTER DRIVE++\++nFORT
+PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |NaN |Same as the national average
+|NaN |Not Available |Results are not available for this reporting p...
+|209 NORTH MAIN STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |NaN |Same as the national average |NaN |Not Available |Results
+are not available for this reporting p... |508 GREEN
+STREET++\++nGREENSBORO, AL++\++n |290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |... |NaN
+|Same as the national average |NaN |Same as the national average |NaN
+|Same as the national average |NaN |ONE HOSPITAL DR SE++\++nHUNTSVILLE,
+AL++\++n |126 |Medium
+
+|5 |11304 |Choctaw General Hospital |401 VANITY FAIR LANE, PO BOX 618
+|butler |AL |36904 |CHOCTAW |2054599100 |Critical Access Hospitals
+|Voluntary non-profit - Private |... |Results are not available for this
+reporting p... |Not Available |Results are not available for this
+reporting p... |Same as the national average |NaN |Not Available
+|Results are not available for this reporting p... |401 VANITY FAIR
+LANE, PO BOX 618++\++nBUTLER, AL++\++n |91 |Medium
+
+|6 |20018 |Yukon Kuskokwim Delta Reg Hospital |PO BOX 287 |bethel |AK
+|99559 |BETHEL |9075436300 |Acute Care Hospitals |Tribal |... |NaN |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |PO BOX
+287++\++nBETHEL, AK++\++n |208 |Large
+
+|7 |21308 |Norton Sound Regional Hospital |1000 GREG KRUSCHEK AVENUE (P
+O BOX 966) |nome |AK |99762 |NOME |9074433311 |Critical Access Hospitals
+|Tribal |... |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |1000 GREG
+KRUSCHEK AVENUE (P O BOX 966)++\++nNOME,... |40 |Small
+
+|8 |21309 |Kanakanak Hospital |P O BOX 130 |dillingham |AK |99576
+|DILLINGHAM |9078425201 |Critical Access Hospitals |Voluntary non-profit
+- Private |... |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |P O BOX
+130++\++nDILLINGHAM, AK++\++n |122 |Medium
+
+|9 |21310 |Maniilaq Health Center |PO BOX 43 |kotzebue |AK |99752
+|NORTHWEST ARCTIC |9074423321 |Critical Access Hospitals |Tribal |...
+|Data are shown only for hospitals that partici... |Not Available |Data
+are shown only for hospitals that partici... |Not Available |Data are
+shown only for hospitals that partici... |Not Available |Data are shown
+only for hospitals that partici... |PO BOX 43++\++nKOTZEBUE, AK++\++n
+|141 |Medium
+|===
+
+10 rows × 31 columns
+----
+
+
++*In[104]:*+
+[source, ipython3]
+----
+df.to_csv('cleaned_hospital_data.csv', index=False)
+----
+
+
++*In[111]:*+
+[source, ipython3]
+----
+City_summary = df.groupby('City').agg(
+    hospital_count=('Provider ID', 'nunique'),
+    total_beds=('bed_Count', 'sum')
+)
+----
+
+
++*In[112]:*+
+[source, ipython3]
+----
+City_summary.to_csv('City_level_summary.csv', index=False)
+----
+
+
++*In[113]:*+
+[source, ipython3]
+----
+City_summary.head()
+----
+
+
++*Out[113]:*+
+----
+[cols=",,",options="header",]
+|===
+| |hospital++_++count |total++_++beds
+|City | |
+|abbeville |2 |743
+|aberdeen |4 |1178
+|abilene |3 |1143
+|abingdon |1 |340
+|abington |1 |62
+|===
+----
+
+
++*In[114]:*+
+[source, ipython3]
+----
+df.info()
+----
+
+
++*Out[114]:*+
+----
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 4812 entries, 0 to 4811
+Data columns (total 31 columns):
+ #   Column                                                         Non-Null Count  Dtype 
+---  ------                                                         --------------  ----- 
+ 0   Provider ID                                                    4812 non-null   int64 
+ 1   Hospital Name                                                  4812 non-null   object
+ 2   Address                                                        4812 non-null   object
+ 3   City                                                           4812 non-null   object
+ 4   State                                                          4812 non-null   object
+ 5   ZIP Code                                                       4812 non-null   int64 
+ 6   County Name                                                    4797 non-null   object
+ 7   Phone Number                                                   4811 non-null   object
+ 8   Hospital Type                                                  4812 non-null   object
+ 9   Hospital Ownership                                             4812 non-null   object
+ 10  Emergency Services                                             4812 non-null   bool  
+ 11  Meets criteria for meaningful use of EHRs                      4668 non-null   object
+ 12  Hospital overall rating                                        4812 non-null   object
+ 13  Hospital overall rating footnote                               1398 non-null   object
+ 14  Mortality national comparison                                  4812 non-null   object
+ 15  Mortality national comparison footnote                         1352 non-null   object
+ 16  Safety of care national comparison                             4812 non-null   object
+ 17  Safety of care national comparison footnote                    2168 non-null   object
+ 18  Readmission national comparison                                4812 non-null   object
+ 19  Readmission national comparison footnote                       1017 non-null   object
+ 20  Patient experience national comparison                         4812 non-null   object
+ 21  Patient experience national comparison footnote                1369 non-null   object
+ 22  Effectiveness of care national comparison                      4812 non-null   object
+ 23  Effectiveness of care national comparison footnote             1202 non-null   object
+ 24  Timeliness of care national comparison                         4812 non-null   object
+ 25  Timeliness of care national comparison footnote                1266 non-null   object
+ 26  Efficient use of medical imaging national comparison           4812 non-null   object
+ 27  Efficient use of medical imaging national comparison footnote  2033 non-null   object
+ 28  Location                                                       4812 non-null   object
+ 29  bed_Count                                                      4812 non-null   int32 
+ 30  bed category                                                   4812 non-null   object
+dtypes: bool(1), int32(1), int64(2), object(27)
+memory usage: 1.1+ MB
+np.int64(0)----
+
+
++*In[115]:*+
+[source, ipython3]
+----
+df.duplicated().sum()
+----
+
+
++*Out[115]:*+
+----np.int64(0)----
+
+
++*In[116]:*+
+[source, ipython3]
+----
+df.isnull().sum()
+----
+
+
++*Out[116]:*+
+----Provider ID                                                         0
+Hospital Name                                                       0
+Address                                                             0
+City                                                                0
+State                                                               0
+ZIP Code                                                            0
+County Name                                                        15
+Phone Number                                                        1
+Hospital Type                                                       0
+Hospital Ownership                                                  0
+Emergency Services                                                  0
+Meets criteria for meaningful use of EHRs                         144
+Hospital overall rating                                             0
+Hospital overall rating footnote                                 3414
+Mortality national comparison                                       0
+Mortality national comparison footnote                           3460
+Safety of care national comparison                                  0
+Safety of care national comparison footnote                      2644
+Readmission national comparison                                     0
+Readmission national comparison footnote                         3795
+Patient experience national comparison                              0
+Patient experience national comparison footnote                  3443
+Effectiveness of care national comparison                           0
+Effectiveness of care national comparison footnote               3610
+Timeliness of care national comparison                              0
+Timeliness of care national comparison footnote                  3546
+Efficient use of medical imaging national comparison                0
+Efficient use of medical imaging national comparison footnote    2779
+Location                                                            0
+bed_Count                                                           0
+bed category                                                        0
+dtype: int64----
+
+
++*In[117]:*+
+[source, ipython3]
+----
+df.describe()
+----
+
+
++*Out[117]:*+
+----
+[cols=",,,",options="header",]
+|===
+| |Provider ID |ZIP Code |bed++_++Count
+|count |4812.000000 |4812.000000 |4812.000000
+|mean |268294.422901 |53990.132377 |260.597465
+|std |157109.340215 |26915.916870 |138.835367
+|min |10001.000000 |603.000000 |20.000000
+|25% |140185.750000 |33015.250000 |141.000000
+|50% |260043.500000 |55410.500000 |261.000000
+|75% |390222.250000 |76035.500000 |383.000000
+|max |670118.000000 |99929.000000 |499.000000
+|===
+----
+
+
++*In[69]:*+
+[source, ipython3]
+----
+df['Patient experience national comparison footnote'] = df['Patient experience national comparison footnote'].replace('', 'Not Available')
+df['Patient experience national comparison footnote'] = df['Patient experience national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[70]:*+
+[source, ipython3]
+----
+df.head(10)
+----
+
+
++*Out[70]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |NaN |Above the national average |NaN |Below the national
+average |NaN |2505 U S HIGHWAY 431 NORTH++\++nBOAZ, AL++\++n |122
+|Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |NaN |Above the national
+average |NaN |Same as the national average |NaN |200 MED CENTER
+DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |NaN |Same as the national average
+|NaN |Not Available |Results are not available for this reporting p...
+|209 NORTH MAIN STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |NaN |Same as the national average |NaN |Not Available |Results
+are not available for this reporting p... |508 GREEN
+STREET++\++nGREENSBORO, AL++\++n |290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |NaN |Same as the national
+average |NaN |Same as the national average |NaN |ONE HOSPITAL DR
+SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+
+|5 |11304 |Choctaw General Hospital |401 VANITY FAIR LANE, PO BOX 618
+|butler |AL |36904 |CHOCTAW |2054599100 |Critical Access Hospitals
+|Voluntary non-profit - Private |... |Results are not available for this
+reporting p... |Not Available |Results are not available for this
+reporting p... |Same as the national average |NaN |Not Available
+|Results are not available for this reporting p... |401 VANITY FAIR
+LANE, PO BOX 618++\++nBUTLER, AL++\++n |91 |Medium
+
+|6 |20018 |Yukon Kuskokwim Delta Reg Hospital |PO BOX 287 |bethel |AK
+|99559 |BETHEL |9075436300 |Acute Care Hospitals |Tribal |... |Unknown
+|Not Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |PO BOX
+287++\++nBETHEL, AK++\++n |208 |Large
+
+|7 |21308 |Norton Sound Regional Hospital |1000 GREG KRUSCHEK AVENUE (P
+O BOX 966) |nome |AK |99762 |NOME |9074433311 |Critical Access Hospitals
+|Tribal |... |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |1000 GREG
+KRUSCHEK AVENUE (P O BOX 966)++\++nNOME,... |40 |Small
+
+|8 |21309 |Kanakanak Hospital |P O BOX 130 |dillingham |AK |99576
+|DILLINGHAM |9078425201 |Critical Access Hospitals |Voluntary non-profit
+- Private |... |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |Not
+Available |Results are not available for this reporting p... |P O BOX
+130++\++nDILLINGHAM, AK++\++n |122 |Medium
+
+|9 |21310 |Maniilaq Health Center |PO BOX 43 |kotzebue |AK |99752
+|NORTHWEST ARCTIC |9074423321 |Critical Access Hospitals |Tribal |...
+|Data are shown only for hospitals that partici... |Not Available |Data
+are shown only for hospitals that partici... |Not Available |Data are
+shown only for hospitals that partici... |Not Available |Data are shown
+only for hospitals that partici... |PO BOX 43++\++nKOTZEBUE, AK++\++n
+|141 |Medium
+|===
+
+10 rows × 31 columns
+----
+
+
++*In[72]:*+
+[source, ipython3]
+----
+df['Effectiveness of care national comparison footnote'] = df['Effectiveness of care national comparison footnote'].replace('', 'Not Available')
+df['Effectiveness of care national comparison footnote'] = df['Effectiveness of care national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[74]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[74]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |NaN |Below the
+national average |NaN |2505 U S HIGHWAY 431 NORTH++\++nBOAZ, AL++\++n
+|122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |NaN |Same as the national average |NaN |200 MED CENTER
+DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |NaN |Not Available |Results are not available for this
+reporting p... |209 NORTH MAIN STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |NaN |Not Available
+|Results are not available for this reporting p... |508 GREEN
+STREET++\++nGREENSBORO, AL++\++n |290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |NaN |Same as the national average |NaN |ONE HOSPITAL
+DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[75]:*+
+[source, ipython3]
+----
+df['Timeliness of care national comparison footnote'] = df['Timeliness of care national comparison footnote'].replace('', 'Not Available')
+df['Timeliness of care national comparison footnote'] = df['Timeliness of care national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[76]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[76]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |Not Available |Below
+the national average |NaN |2505 U S HIGHWAY 431 NORTH++\++nBOAZ,
+AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |Not Available |Same as the national average |NaN |200
+MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |Not Available |Not Available |Results are not available for
+this reporting p... |209 NORTH MAIN STREET++\++nWEDOWEE, AL++\++n |368
+|Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |Not Available |Not
+Available |Results are not available for this reporting p... |508 GREEN
+STREET++\++nGREENSBORO, AL++\++n |290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |Not Available |Same as the national average |NaN |ONE
+HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[77]:*+
+[source, ipython3]
+----
+df['Efficient use of medical imaging national comparison footnote'] = df['Efficient use of medical imaging national comparison footnote'].replace('', 'Not Available')
+df['Efficient use of medical imaging national comparison footnote'] = df['Effectiveness of care national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[78]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[78]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |Not Available |Below
+the national average |Not Available |2505 U S HIGHWAY 431
+NORTH++\++nBOAZ, AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |Not Available |Same as the national average |Not
+Available |200 MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |Not Available |Not Available |Not Available |209 NORTH MAIN
+STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |Not Available |Not
+Available |Not Available |508 GREEN STREET++\++nGREENSBORO, AL++\++n
+|290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |Not Available |Same as the national average |Not
+Available |ONE HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[79]:*+
+[source, ipython3]
+----
+df.to_csv('cleaned_hospital_data.csv', index=False)
+----
+
+
++*In[80]:*+
+[source, ipython3]
+----
+df['Meets criteria for meaningful use of EHRs'] = df['Meets criteria for meaningful use of EHRs'].replace('', 'Not Available')
+df['Meets criteria for meaningful use of EHRs'] = df['Meets criteria for meaningful use of EHRs'].fillna('Not Available')
+----
+
+
++*In[81]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[81]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |Not Available |Below
+the national average |Not Available |2505 U S HIGHWAY 431
+NORTH++\++nBOAZ, AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |Not Available |Same as the national average |Not
+Available |200 MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |Not Available |Not Available |Not Available |209 NORTH MAIN
+STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |Not Available |Not
+Available |Not Available |508 GREEN STREET++\++nGREENSBORO, AL++\++n
+|290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |Not Available |Same as the national average |Not
+Available |ONE HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[82]:*+
+[source, ipython3]
+----
+df['Hospital overall rating footnote'] = df['Hospital overall rating footnote'].replace('', 'Not Available')
+df['Hospital overall rating footnote'] = df['Hospital overall rating footnote'].fillna('Not Available')
+----
+
+
++*In[83]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[83]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |Not Available |Below
+the national average |Not Available |2505 U S HIGHWAY 431
+NORTH++\++nBOAZ, AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |Not Available |Same as the national average |Not
+Available |200 MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |Not Available |Not Available |Not Available |209 NORTH MAIN
+STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |Not Available |Not
+Available |Not Available |508 GREEN STREET++\++nGREENSBORO, AL++\++n
+|290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |Not Available |Same as the national average |Not
+Available |ONE HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[84]:*+
+[source, ipython3]
+----
+df['Mortality national comparison footnote'] = df['Mortality national comparison footnote'].replace('', 'Not Available')
+df['Mortality national comparison footnote'] = df['Mortality national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[85]:*+
+[source, ipython3]
+----
+df['Safety of care national comparison footnote'] = df['Safety of care national comparison footnote'].replace('', 'Not Available')
+df['Safety of care national comparison footnote'] = df['Safety of care national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[86]:*+
+[source, ipython3]
+----
+df['Readmission national comparison footnote'] = df['Readmission national comparison footnote'].replace('', 'Not Available')
+df['Readmission national comparison footnote'] = df['Readmission national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[87]:*+
+[source, ipython3]
+----
+df['Readmission national comparison footnote'] = df['Readmission national comparison footnote'].replace('', 'Not Available')
+df['Readmission national comparison footnote'] = df['Readmission national comparison footnote'].fillna('Not Available')
+----
+
+
++*In[88]:*+
+[source, ipython3]
+----
+df.head()
+----
+
+
++*Out[88]:*+
+----
+[cols=",,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+| |Provider ID |Hospital Name |Address |City |State |ZIP Code |County
+Name |Phone Number |Hospital Type |Hospital Ownership |... |Patient
+experience national comparison footnote |Effectiveness of care national
+comparison |Effectiveness of care national comparison footnote
+|Timeliness of care national comparison |Timeliness of care national
+comparison footnote |Efficient use of medical imaging national
+comparison |Efficient use of medical imaging national comparison
+footnote |Location |bed++_++Count |bed category
+|0 |10005 |Marshall Medical Center South |2505 U S HIGHWAY 431 NORTH
+|boaz |AL |35957 |MARSHALL |2565938310 |Acute Care Hospitals |Government
+- Hospital District or Authority |... |Unknown |Same as the national
+average |Not Available |Above the national average |Not Available |Below
+the national average |Not Available |2505 U S HIGHWAY 431
+NORTH++\++nBOAZ, AL++\++n |122 |Medium
+
+|1 |10012 |Dekalb Regional Medical Center |200 MED CENTER DRIVE |fort
+payne |AL |35968 |DE KALB |2568453150 |Acute Care Hospitals |Proprietary
+|... |Unknown |Same as the national average |Not Available |Above the
+national average |Not Available |Same as the national average |Not
+Available |200 MED CENTER DRIVE++\++nFORT PAYNE, AL++\++n |455 |Large
+
+|2 |10032 |Wedowee Hospital |209 NORTH MAIN STREET |wedowee |AL |36278
+|RANDOLPH |2563572111 |Acute Care Hospitals |Government - Hospital
+District or Authority |... |Results are not available for this reporting
+p... |Same as the national average |Not Available |Same as the national
+average |Not Available |Not Available |Not Available |209 NORTH MAIN
+STREET++\++nWEDOWEE, AL++\++n |368 |Large
+
+|3 |10095 |Hale County Hospital |508 GREEN STREET |greensboro |AL |36744
+|HALE |3346243024 |Acute Care Hospitals |Government - Local |...
+|Results are not available for this reporting p... |Below the national
+average |Not Available |Same as the national average |Not Available |Not
+Available |Not Available |508 GREEN STREET++\++nGREENSBORO, AL++\++n
+|290 |Large
+
+|4 |10131 |Crestwood Medical Center |ONE HOSPITAL DR SE |huntsville |AL
+|35801 |MADISON |2568823100 |Acute Care Hospitals |Proprietary |...
+|Unknown |Same as the national average |Not Available |Same as the
+national average |Not Available |Same as the national average |Not
+Available |ONE HOSPITAL DR SE++\++nHUNTSVILLE, AL++\++n |126 |Medium
+|===
+
+5 rows × 31 columns
+----
+
+
++*In[89]:*+
+[source, ipython3]
+----
+df.to_csv('cleaned_hospital_data1.csv', index=False)
+----
+
+
++*In[ ]:*+
+[source, ipython3]
+----
+
+----
